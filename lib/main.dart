@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:mobileflutter_1/pages/home_page.dart';
 import 'package:get/get.dart';
 import 'package:mobileflutter_1/routes/pages.dart';
 import 'package:mobileflutter_1/routes/routes.dart';
@@ -19,7 +18,7 @@ class MyApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       title: 'Flutter Demo',
       theme: ThemeData(colorScheme: ColorScheme.fromSeed(seedColor: mainCol)),
-      initialRoute: Routes.initial,
+      initialRoute: Routes.splash,
       getPages: AppPages.pages,
     );
   }

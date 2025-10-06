@@ -1,8 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:get/get_core/src/get_main.dart';
 import 'package:mobileflutter_1/controllers/football_edit_controller.dart';
-import 'package:mobileflutter_1/models/football_model.dart';
 
 class FootballEditPage extends StatelessWidget {
   FootballEditPage({super.key});
@@ -11,17 +9,11 @@ class FootballEditPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final Color mainCol = Color.fromARGB(244, 23, 44, 63);
-    final args = Get.arguments as Map<String, dynamic>? ?? {};
-    final int index = args['index'] ?? 0;
-    final FootballModel player = args['player'] as FootballModel;
-
-    if (editCtrl.txtName.text.isEmpty) {
-      editCtrl.setData(player);
-    }
+    final Color mainCol = const Color.fromARGB(244, 23, 44, 63);
 
     return Scaffold(
       appBar: AppBar(
+        foregroundColor: Colors.white,
         title: const Text("Edit Player", style: TextStyle(color: Colors.white)),
         backgroundColor: mainCol,
         centerTitle: true,
@@ -36,7 +28,7 @@ class FootballEditPage extends StatelessWidget {
                 height: 120,
                 decoration: BoxDecoration(
                   image: DecorationImage(
-                    image: AssetImage(player.profileImage),
+                    image: AssetImage(editCtrl.player.profileImage),
                     fit: BoxFit.cover,
                   ),
                   borderRadius: BorderRadius.zero,
@@ -50,7 +42,7 @@ class FootballEditPage extends StatelessWidget {
               decoration: InputDecoration(
                 labelText: "Name",
                 border: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(8),
+                  borderRadius: BorderRadius.circular(20),
                 ),
               ),
             ),
@@ -61,7 +53,7 @@ class FootballEditPage extends StatelessWidget {
               decoration: InputDecoration(
                 labelText: "Position",
                 border: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(8),
+                  borderRadius: BorderRadius.circular(20),
                 ),
               ),
             ),
@@ -72,7 +64,7 @@ class FootballEditPage extends StatelessWidget {
               decoration: InputDecoration(
                 labelText: "Number",
                 border: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(8),
+                  borderRadius: BorderRadius.circular(20),
                 ),
               ),
               keyboardType: TextInputType.number,
@@ -87,7 +79,7 @@ class FootballEditPage extends StatelessWidget {
                   padding: const EdgeInsets.symmetric(vertical: 14),
                 ),
                 onPressed: () {
-                  editCtrl.saveData(index);
+                  editCtrl.saveData();
                 },
                 child: const Text(
                   "Save Changes",

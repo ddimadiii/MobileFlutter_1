@@ -1,11 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:mobileflutter_1/controllers/calculator_controller.dart';
+import 'package:mobileflutter_1/controllers/initial_controller.dart';
 import 'package:mobileflutter_1/widgets/custom_button.dart';
 import 'package:mobileflutter_1/widgets/custom_textfield.dart';
 
 class CalculatorPage extends StatelessWidget {
   CalculatorPage({super.key});
+  final InitialController nav = Get.put(InitialController());
 
   final CalculatorController calculatorController = Get.put(
     CalculatorController(),
@@ -15,11 +17,6 @@ class CalculatorPage extends StatelessWidget {
   Widget build(BuildContext context) {
     final Color mainCol = Color.fromARGB(244, 23, 44, 63);
     return Scaffold(
-      appBar: AppBar(
-        title: const Text("Kalkulator", style: TextStyle(color: Colors.white)),
-        backgroundColor: mainCol,
-        centerTitle: true,
-      ),
       body: Padding(
         padding: const EdgeInsets.all(16),
         child: Column(
@@ -45,7 +42,7 @@ class CalculatorPage extends StatelessWidget {
               margin: EdgeInsets.all(10),
               child: Obx(
                 () => Text(
-                  "Hasil : " + calculatorController.hasil.value,
+                  "Hasil : ${calculatorController.hasil.value}",
                   style: const TextStyle(
                     fontSize: 20,
                     fontWeight: FontWeight.bold,
@@ -105,6 +102,7 @@ class CalculatorPage extends StatelessWidget {
                 calculatorController.clear();
               },
             ),
+            
           ],
         ),
       ),

@@ -1,7 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:get/get_core/src/get_main.dart';
-import 'package:get/get_state_manager/src/simple/get_controllers.dart';
 import 'package:mobileflutter_1/controllers/football_controller.dart';
 import 'package:mobileflutter_1/models/football_model.dart';
 
@@ -10,16 +8,29 @@ class FootballEditController extends GetxController {
   final txtPosition = TextEditingController();
   final txtNumber = TextEditingController();
 
+  late int index;
+  late FootballModel player;
+
+  @override
+  void onInit() {
+    super.onInit();
+    final args = Get.arguments as Map<String, dynamic>? ?? {};
+    index = args['index'] ?? 0;
+    player = args['player'] as FootballModel;
+
+    setData(player);
+  }
+
   void setData(FootballModel player) {
     txtName.text = player.name;
     txtPosition.text = player.position;
     txtNumber.text = player.number.toString();
   }
 
-  void saveData(int index) {
+  void saveData() {
     final controller = Get.find<FootballController>();
     controller.players[index] = FootballModel(
-      profileImage: 'assets/profiile.png',
+      profileImage: player.profileImage,
       name: txtName.text,
       position: txtPosition.text,
       number: int.tryParse(txtNumber.text) ?? 0,
@@ -27,7 +38,7 @@ class FootballEditController extends GetxController {
 
     Get.back();
     Get.snackbar(
-      "success",
+      "Success",
       "Player updated successfully",
       snackPosition: SnackPosition.BOTTOM,
     );

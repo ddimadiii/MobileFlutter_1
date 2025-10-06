@@ -1,5 +1,3 @@
-import 'dart:ffi';
-
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:mobileflutter_1/widgets/custom_button.dart';
@@ -19,7 +17,9 @@ class _HomePageState extends State<HomePage> {
     final Color mainCol = Color.fromARGB(244, 23, 44, 63);
     return Obx(
       () => Scaffold(
-        appBar: AppBar(title: Text("Flutter Mobile", style: TextStyle(color: Colors.white))),
+        appBar: AppBar(
+          title: Text("Flutter Mobile", style: TextStyle(color: Colors.white)),
+        ),
         body: Column(
           children: [
             Obx(() => Text("Count: ${count.value}")), // pakai variabel obs

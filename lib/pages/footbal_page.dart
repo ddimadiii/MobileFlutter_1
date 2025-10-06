@@ -13,11 +13,6 @@ class FootballPage extends StatelessWidget {
   Widget build(BuildContext context) {
     final Color mainCol = Color.fromARGB(244, 23, 44, 63);
     return Scaffold(
-      appBar: AppBar(
-        title: const Text("My Football Player", style: TextStyle(color: Colors.white)),
-        backgroundColor: mainCol,
-        centerTitle: true,
-      ),
       body: Container(
         margin: const EdgeInsets.all(10),
         child: Obx(

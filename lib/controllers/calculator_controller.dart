@@ -1,10 +1,27 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:mobileflutter_1/routes/routes.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 class CalculatorController extends GetxController {
   final txtAngka1 = TextEditingController();
   final txtAngka2 = TextEditingController();
   var hasil = "".obs;
+  logout() async {
+    Get.defaultDialog(
+      title: "Logout",
+      middleText: "Are you sure you want to logout?",
+      textConfirm: "Yes",
+      textCancel: "No",
+      confirmTextColor: Colors.white,
+      onConfirm: () async {
+        final prefs = await SharedPreferences.getInstance();
+        await prefs.clear();
+        Get.offAllNamed(Routes.login);
+      },
+      onCancel: () => Get.back(),
+    );
+  }
 
   void tambah() {
     int angka1 = int.parse(txtAngka1.text.toString());

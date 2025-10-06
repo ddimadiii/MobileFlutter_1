@@ -1,17 +1,19 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:mobileflutter_1/controllers/calculator_controller.dart';
+import 'package:mobileflutter_1/widgets/custom_button.dart';
 
 class ProfilePage extends StatelessWidget {
-  const ProfilePage({super.key});
+  ProfilePage({super.key});
+
+  final CalculatorController calculatorController = Get.put(
+    CalculatorController(),
+  );
 
   @override
   Widget build(BuildContext context) {
     final Color mainCol = Color.fromARGB(244, 23, 44, 63);
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Profile', style: TextStyle(color: Colors.white)),
-        centerTitle: true,
-        backgroundColor: mainCol,
-      ),
       body: Center(
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
@@ -25,6 +27,25 @@ class ProfilePage extends StatelessWidget {
             const Text("Kelas: X PPLG 1", style: TextStyle(fontSize: 18)),
             const Text("Absen: 18", style: TextStyle(fontSize: 18)),
             const Text("Jurusan : PPLG", style: TextStyle(fontSize: 18)),
+            // CustomButton(
+            //   label: "Logout",
+            //   conHeight: 50,
+            //   conWidth: 150,
+            //   backColor: mainCol,
+            //   onPressed: calculatorController.logout(),
+            // ),
+            Container(
+              margin: EdgeInsets.only(top: 55),
+              child: CustomButton(
+                label: "Logout",
+                conHeight: 50,
+                conWidth: 100,
+                backColor: Color.fromARGB(255, 177, 65, 54),
+                onPressed: () {
+                  calculatorController.logout();
+                },
+              ),
+            ),
           ],
         ),
       ),
